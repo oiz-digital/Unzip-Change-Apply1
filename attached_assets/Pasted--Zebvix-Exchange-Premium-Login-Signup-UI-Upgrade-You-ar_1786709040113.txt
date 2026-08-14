@@ -1,0 +1,612 @@
+# Zebvix Exchange — Premium Login & Signup UI Upgrade
+
+You are working inside the existing Zebvix Exchange project.
+
+## OBJECTIVE
+
+Upgrade ONLY the existing **Login and Signup pages** into a premium, modern, production-grade crypto exchange authentication experience.
+
+Do NOT rebuild the project from scratch.
+
+First inspect the existing frontend structure, routing, authentication flow, API calls, form validation, shared components, theme system, and current Login/Signup implementation.
+
+Then modify the existing implementation cleanly.
+
+---
+
+## CRITICAL PRESERVATION RULE
+
+Do NOT modify or break:
+
+* Backend APIs
+* Authentication controllers
+* Database schema
+* PostgreSQL
+* Prisma/Drizzle logic
+* Redis
+* JWT/session logic
+* OTP logic
+* Existing API endpoints
+* Existing route paths
+* Existing authentication business logic
+* Existing environment variables
+* Existing middleware
+* Existing security implementation
+
+Preserve all existing authentication functionality.
+
+Only improve the frontend presentation, UX, validation presentation, loading states, error states, and reusable UI components where necessary.
+
+If an existing API contract differs from your assumption, inspect and use the existing contract instead of creating a new one.
+
+---
+
+# 1. PREMIUM VISUAL DIRECTION
+
+Create a premium centralized-exchange authentication experience inspired by modern professional financial platforms.
+
+Design characteristics:
+
+* Sophisticated dark-first interface
+* Deep near-black background
+* Subtle navy/charcoal surfaces
+* Elegant borders
+* Soft gradients used sparingly
+* Premium glass effect only where appropriate
+* High readability
+* Clean typography
+* Strong visual hierarchy
+* Minimal visual noise
+* Professional financial-product aesthetic
+
+Do NOT copy Binance or another exchange pixel-for-pixel.
+
+Create an original Zebvix visual identity.
+
+The page should feel like:
+
+**Institutional fintech + premium crypto exchange + modern SaaS**
+
+Avoid:
+
+* Excessive neon
+* Huge gradients
+* Cartoonish crypto graphics
+* Cheap-looking glassmorphism
+* Excessive animations
+* Oversized logos
+* Clutter
+* Generic template appearance
+
+---
+
+# 2. AUTHENTICATION LAYOUT
+
+Use a responsive split/centered authentication composition depending on viewport size.
+
+Desktop:
+
+LEFT:
+
+* Zebvix branding
+* short premium value proposition
+* subtle abstract crypto/financial visual
+* minimal trust indicators
+
+RIGHT:
+
+* Login/Signup card
+
+Mobile:
+
+* Compact Zebvix logo/header
+* Authentication card
+* Remove unnecessary decorative content
+* Optimize for one-hand usage
+
+The authentication card should have:
+
+* Premium surface
+* Subtle border
+* Soft shadow
+* Comfortable spacing
+* Rounded corners
+* Strong heading hierarchy
+
+---
+
+# 3. LOGIN PAGE
+
+Upgrade the existing Login page.
+
+Include existing functionality such as:
+
+* Email/phone field depending on current implementation
+* Password field
+* Show/hide password
+* Remember me if already supported
+* Forgot password
+* Login button
+* Signup navigation
+* Existing validation
+* Existing API integration
+
+Improve the UI substantially.
+
+### Header
+
+Display:
+
+Zebvix
+
+Small supporting text:
+
+"Secure access to your digital assets"
+
+Use the existing logo if available.
+
+Do not create a fake logo if an existing brand asset already exists.
+
+---
+
+# 4. INPUT DESIGN
+
+Create premium input components.
+
+Each input should support:
+
+* Default
+* Hover
+* Focus
+* Error
+* Disabled
+* Loading
+
+Use:
+
+* clean icons
+* clear labels
+* helpful placeholders
+* consistent height
+* proper spacing
+
+Do not rely only on placeholder text.
+
+Example structure:
+
+Email / Mobile
+
+[ icon ]  Enter your email or mobile
+
+Password
+
+[ lock ]  Enter your password    [eye]
+
+Validation errors should appear directly below the relevant field.
+
+---
+
+# 5. PASSWORD UX
+
+Add a professional show/hide password interaction.
+
+Requirements:
+
+* Eye icon
+* Accessible button
+* No layout shift
+* Password remains hidden by default
+* Keyboard accessible
+* Proper aria-label
+
+If signup already has password confirmation, improve that UI too.
+
+---
+
+# 6. LOGIN BUTTON
+
+Create a premium primary CTA.
+
+States:
+
+### Default
+
+"Sign In"
+
+### Loading
+
+Show compact spinner and:
+
+"Signing in..."
+
+### Success
+
+Use existing success flow if supported.
+
+### Error
+
+Do not permanently change the button to an error state.
+
+Never allow accidental double submission.
+
+Disable the button while authentication request is processing.
+
+---
+
+# 7. FORGOT PASSWORD
+
+Keep the existing forgot-password route/functionality.
+
+Upgrade its presentation if it is part of the same authentication flow.
+
+Do NOT invent a new backend flow.
+
+---
+
+# 8. SIGNUP PAGE
+
+Upgrade the existing Signup page using the same design system.
+
+Preserve every existing registration field and API contract.
+
+Depending on the existing implementation, support:
+
+* Name
+* Email
+* Mobile
+* Password
+* Confirm password
+* Referral code
+* OTP verification
+* Terms acceptance
+
+Only display fields that already exist in the project.
+
+Do NOT invent mandatory fields that the backend does not support.
+
+---
+
+# 9. SIGNUP UX
+
+Use a clear hierarchy:
+
+Create your Zebvix account
+
+"Start managing your digital assets securely."
+
+Then fields.
+
+Password strength should be presented visually if password validation already exists.
+
+Example:
+
+Password strength
+
+Weak
+Fair
+Strong
+
+Use existing validation rules.
+
+Do not create frontend rules that contradict backend rules.
+
+---
+
+# 10. TERMS & PRIVACY
+
+If existing signup requires agreement:
+
+Use a clean checkbox:
+
+"I agree to the Terms of Service and Privacy Policy."
+
+Make the links visually distinct.
+
+Do not add fake legal URLs.
+
+Use existing routes if available.
+
+---
+
+# 11. REFERRAL CODE
+
+If referral code exists:
+
+Make it an optional expandable section:
+
+"Have a referral code?"
+
+Clicking it reveals:
+
+Referral code
+
+This keeps the main signup form clean.
+
+Preserve existing referral functionality exactly.
+
+---
+
+# 12. AUTHENTICATION TRANSITIONS
+
+Add subtle animations only where they improve UX.
+
+Examples:
+
+* Card fade/slide
+* Input focus transitions
+* Button loading transition
+* Page transition
+
+Animation duration should generally be around 150–250ms.
+
+Respect:
+
+`prefers-reduced-motion`
+
+Do not use heavy animation libraries unless already installed and necessary.
+
+---
+
+# 13. RESPONSIVE DESIGN
+
+The pages must work correctly at:
+
+* 320px
+* 375px
+* 390px
+* 414px
+* 768px
+* 1024px
+* 1280px
+* 1440px
+* 1920px
+
+No:
+
+* horizontal scrolling
+* clipped text
+* overlapping elements
+* broken buttons
+* excessive whitespace
+* fixed-width desktop card on mobile
+
+---
+
+# 14. DARK / LIGHT THEME
+
+If the existing project already supports theme switching:
+
+Make Login and Signup fully compatible with it.
+
+Do NOT create a separate authentication theme.
+
+Use existing CSS variables/design tokens where available.
+
+If theme tokens are missing, create reusable authentication tokens rather than hardcoding colors throughout components.
+
+---
+
+# 15. DESIGN TOKENS
+
+Create/reuse centralized variables for:
+
+* background
+* surface
+* surface elevated
+* border
+* text primary
+* text secondary
+* muted text
+* primary accent
+* success
+* warning
+* error
+* input background
+* focus ring
+
+Do not scatter random color values across Login and Signup.
+
+The design system must be reusable for the upcoming pages.
+
+---
+
+# 16. ERROR STATES
+
+Handle existing API errors professionally.
+
+Examples:
+
+* Invalid credentials
+* Account disabled
+* Account locked
+* Validation error
+* Network error
+* Server error
+* OTP error
+* Rate limit
+
+Display human-readable messages.
+
+Do not expose:
+
+* stack traces
+* database errors
+* internal API details
+* sensitive information
+
+---
+
+# 17. LOADING STATES
+
+Implement polished loading states:
+
+* Initial page loading if required
+* Login request
+* Signup request
+* OTP request
+* OTP verification
+* Password reset request
+
+Prevent duplicate requests.
+
+---
+
+# 18. ACCESSIBILITY
+
+Ensure:
+
+* semantic labels
+* keyboard navigation
+* visible focus states
+* accessible buttons
+* accessible password toggle
+* proper form labels
+* sufficient contrast
+* screen-reader-friendly error messages
+
+Do not sacrifice accessibility for visual design.
+
+---
+
+# 19. SECURITY UX
+
+Do NOT display sensitive authentication information unnecessarily.
+
+Do not store passwords in frontend state longer than required.
+
+Do not introduce localStorage token storage if the existing application uses secure cookies/session handling.
+
+Preserve the existing secure authentication architecture.
+
+---
+
+# 20. REUSABLE COMPONENTS
+
+Where appropriate, create reusable components such as:
+
+* AuthLayout
+* AuthCard
+* AuthHeader
+* AuthInput
+* PasswordInput
+* AuthButton
+* AuthDivider
+* AuthError
+* PasswordStrength
+* AuthFooter
+
+Do not create unnecessary component fragmentation.
+
+Reuse these components between Login and Signup.
+
+---
+
+# 21. BRANDING
+
+Use:
+
+**Zebvix**
+
+Supporting positioning:
+
+**Professional digital asset platform**
+
+Keep branding subtle and premium.
+
+Do not overload the page with marketing content.
+
+---
+
+# 22. PERFORMANCE
+
+Keep authentication pages lightweight.
+
+Do not introduce large dependencies for simple effects.
+
+Avoid unnecessary rerenders.
+
+Use existing project libraries where possible.
+
+---
+
+# 23. CODE QUALITY
+
+Before modifying anything:
+
+1. Inspect current Login page.
+2. Inspect current Signup page.
+3. Inspect auth routes.
+4. Inspect existing API hooks/services.
+5. Inspect existing UI components.
+6. Inspect theme system.
+7. Inspect routing.
+8. Inspect validation.
+
+Then implement the UI upgrade.
+
+Do not duplicate existing components unnecessarily.
+
+Follow the project's existing coding conventions.
+
+---
+
+# 24. VERIFY AFTER IMPLEMENTATION
+
+After changes:
+
+Run the appropriate existing commands for:
+
+* TypeScript
+* ESLint
+* Build
+* Tests if available
+
+Fix all errors caused by your changes.
+
+Verify:
+
+* Login works
+* Signup works
+* Existing validation works
+* Existing API requests work
+* Password visibility works
+* Loading state works
+* Error state works
+* Navigation works
+* Mobile layout works
+* Desktop layout works
+* Dark theme works
+* Light theme works if already supported
+
+---
+
+# 25. FINAL RESTRICTION
+
+This task is ONLY:
+
+**LOGIN + SIGNUP PREMIUM UI/UX UPGRADE**
+
+Do not redesign:
+
+* Dashboard
+* Markets
+* Spot Trading
+* Futures
+* Wallet
+* Admin
+* Backend
+* Database
+
+Those will be handled separately.
+
+At the end, provide:
+
+1. Files changed
+2. Components created
+3. Existing functionality preserved
+4. Validation/build result
+5. Any issues that remain
+
+Do not stop after creating mock UI.
+
+Implement the changes directly into the existing project.

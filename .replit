@@ -1,4 +1,4 @@
-modules = ["nodejs-24"]
+modules = ["nodejs-24", "go-1.21", "python-3.11", "postgresql-16"]
 
 [deployment]
 router = "application"
@@ -11,6 +11,27 @@ env = { "CI" = "true" }
 [workflows]
 runButton = "Project"
 
+[[workflows.workflow]]
+name = "Project"
+mode = "parallel"
+author = "agent"
+
+[[workflows.workflow.tasks]]
+task = "workflow.run"
+args = "Admin Frontend"
+
+[[workflows.workflow]]
+name = "Admin Frontend"
+author = "agent"
+
+[[workflows.workflow.tasks]]
+task = "shell.exec"
+args = "PORT=5173 BASE_PATH=/admin/ pnpm --filter @workspace/admin run dev"
+waitForPort = 5173
+
+[workflows.workflow.metadata]
+outputType = "webview"
+
 [agent]
 stack = "PNPM_WORKSPACE"
 expertMode = true
@@ -18,3 +39,13 @@ expertMode = true
 [postMerge]
 path = "scripts/post-merge.sh"
 timeoutMs = 20000
+
+[userenv]
+
+[userenv.shared]
+KYC_UPLOAD_DIR = "/home/runner/workspace/uploads/kyc"
+INTERNAL_SECRET = "03416907bcb943d099f9da52270f6fb438e1f380f23c4a0a8f1569d4a9944bc4"
+AI_INTEGRATIONS_ANTHROPIC_BASE_URL = "https://api.anthropic.com"
+
+[nix]
+channel = "stable-25_05"

@@ -1,0 +1,28 @@
+kind = "web"
+previewPath = "/admin/"
+title = "CryptoX Admin"
+description = "Admin panel for the CryptoX exchange platform. Manages users, KYC, orders, wallets, bots, and platform settings."
+version = "1.0.0"
+id = "artifacts/admin"
+router = "path"
+
+[[services]]
+name = "web"
+paths = [ "/admin/" ]
+localPort = 5173
+
+[services.development]
+run = "pnpm --filter @workspace/admin run dev"
+
+[services.production]
+build = [ "pnpm", "--filter", "@workspace/admin", "run", "build" ]
+serve = "static"
+publicDir = "artifacts/admin/dist/public"
+
+[[services.production.rewrites]]
+from = "/*"
+to = "/index.html"
+
+[services.env]
+PORT = "5173"
+BASE_PATH = "/admin/"
